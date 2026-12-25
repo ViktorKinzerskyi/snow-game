@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Claude Snow Game</title>
+<meta name="description" content="A live snowball fight for you and your friends. Send a link, build snowmen, knock them down.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <h1>Claude Snow <span>Game</span></h1>
+  <div id="players" role="group" aria-label="Players here now" hidden></div>
+
+  <form id="composer" autocomplete="off">
+    <input id="prompt" type="text" maxlength="14" aria-label="Name a snowman to invite" placeholder="Drag across the snow to roll a ball.">
+    <div class="bar">
+      <button type="button" id="snow" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9 3.5l3 3 3-3M9 20.500l3-3 3 3M3 11l4-1-1-4M21 13l-4 1 1 4M6 18l1-4-4-1M18 6l-1 4 4 1"/></svg>
+        <span>Make it snow</span>
+      </button>
+      <button type="button" id="sound" aria-pressed="true" aria-label="Sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg>
+      </button>
+      <output id="score">Streak 0</output>
+      <button id="send" aria-label="Invite a snowman">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500"/></svg>
+      </button>
+    </div>
+  </form>
+
+  <p id="help">Hold your snowman to charge, point to aim, let go to throw. Tap the snow to walk, tap snowballs to swat them, drag the sky to look around.</p>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <p id="live" role="status"></p>
+</main>
+<dialog id="invite" aria-labelledby="ask-title">
+  <form id="ask">
+    <h2 id="ask-title">Play with friends</h2>
+    <label for="name">Your name</label>
+    <input id="name" maxlength="18" autocomplete="nickname" required>
+    <p>Players connect directly, so their browsers can see each other's IP address. Share the link only with people you know.</p>
+    <div><button type="button" class="close">Play alone</button><button id="go" class="main">Create a link</button></div>
+  </form>
+  <section id="share" hidden>
+    <h2>Send this link to your friends</h2>
+    <label for="link">Everyone who opens it lands on your field</label>
+    <input id="link" readonly>
+    <div><button type="button" class="close">Back to the game</button><button type="button" id="copy" class="main">Copy link</button></div>
+  </section>
+</dialog>
+<script src="online.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
