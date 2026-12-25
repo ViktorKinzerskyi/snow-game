@@ -462,7 +462,7 @@ class SnowGame {
 
   /* ----- other players ----- */
   stepPlayers(dt) {
-    const ease = 1 - Math.exp(-dt * 16);
+    const ease = 1 - Math.exp(-dt * 11);
     for (const p of this.players.values()) {
       if (p.man) p.man.x += (p.man.to - p.man.x) * ease;
       if (p.ball) {
